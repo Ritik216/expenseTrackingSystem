@@ -25,7 +25,7 @@ public class RefreshTokenService {
         RefreshToken refreshToken = RefreshToken.builder()
                 .userInfo(userInfoExtracted).
                 token(UUID.randomUUID().toString()).
-                expiryDate(Instant.now().plusMillis(600000))
+                expiryDate(Instant.now().plusMillis(6000000))
                 .build();
 //        RefreshToken refreshToken = new RefreshToken(1,UUID.randomUUID().toString(),Instant.now().plusMillis(600000),userInfoExtracted);
         return refreshTokenRepo.save(refreshToken);

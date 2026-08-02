@@ -1,7 +1,7 @@
 package com.webapp.expenseTrackingSystem.service;
 
 import com.webapp.expenseTrackingSystem.entities.UserInfo;
-import com.webapp.expenseTrackingSystem.eventProducer.UserInfoProducer;
+//import com.webapp.expenseTrackingSystem.eventProducer.UserInfoProducer;
 import com.webapp.expenseTrackingSystem.model.UserInfoDto;
 import com.webapp.expenseTrackingSystem.repository.UserRepo;
 import com.webapp.expenseTrackingSystem.validation.UserCredValidation;
@@ -25,8 +25,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Autowired
     private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private UserInfoProducer userInfoProducer;
+//    @Autowired
+//    private UserInfoProducer userInfoProducer;
 
     private UserCredValidation userCredValidation;
 
@@ -49,10 +49,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     }
 
     public Boolean signupUser(UserInfoDto userInfoDto) {
-//        @Valid UserDTO = userInfoDto;
-        //Define a function to validate the username and email id and password
-//        if(userCredValidation.setUserName(userInfoDto.getUserName()))
-//        userCredValidation.setPassword(userInfoDto.getPassword());
+
         userInfoDto.setUserName(userInfoDto.getUserName());
         userInfoDto.setPassword(passwordEncoder.encode(userInfoDto.getPassword()));
         if(Objects.nonNull(checkIfUserAlreadyExists(userInfoDto))) {
@@ -61,7 +58,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         String userId = UUID.randomUUID().toString();
         userRepository.save(new UserInfo(userId, userInfoDto.getUserName(), userInfoDto.getPassword(),new HashSet<>()));
         // pushEventToQueue
-//        userInfoProducer.sendEventtoKafka(userInfoDto);
+//        userInfoProducer.sendEventToKafka(userInfoDto);
         return true;
     }
 }
